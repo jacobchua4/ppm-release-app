@@ -27,6 +27,9 @@ body {
 a { color: var(--primary); }
 a:hover { color: var(--primary-dark); }
 
+/* WCAG 2.5.8 Target Size: text links used as controls get at least a 24 x 24 px target */
+.target-link { display: inline-block; min-height: 24px; min-width: 44px; padding: 3px 4px; line-height: 18px; }
+
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .skip-link {

@@ -47,6 +47,9 @@ export default async function OrdersPage({ searchParams }) {
         </p>
         {orders.length > 0 && (
           <table>
+            <caption className="sr-only">
+              {status ? `${status} production orders` : 'All production orders'}, with item, quantity, planned release, sales order allocation and status
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Production order</th>
@@ -68,7 +71,7 @@ export default async function OrdersPage({ searchParams }) {
                   <td>{o.allocated_to || 'Not allocated'}</td>
                   <td><StatusBadge status={o.order_status} /></td>
                   <td>
-                    <Link href={`/orders/${encodeURIComponent(o.production_order_id)}`}>
+                    <Link href={`/orders/${encodeURIComponent(o.production_order_id)}`} className="target-link">
                       Open<span className="sr-only"> {o.production_order_id}</span>
                     </Link>
                   </td>

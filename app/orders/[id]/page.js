@@ -58,7 +58,7 @@ export default async function OrderPage({ params, searchParams }) {
 
   return (
     <>
-      <p><Link href="/orders">← Back to production orders</Link></p>
+      <p><Link href="/orders" className="target-link">← Back to production orders</Link></p>
 
       {justReleased && (
         <div className="banner banner-success" role="status">
@@ -189,6 +189,7 @@ export default async function OrderPage({ params, searchParams }) {
           <p className="hint">No units yet. Units are created when the order is released.</p>
         ) : (
           <table>
+            <caption className="sr-only">Production units created at release, with barcode and last recorded stage</caption>
             <thead>
               <tr><th scope="col">Barcode</th><th scope="col">Last recorded stage</th></tr>
             </thead>
